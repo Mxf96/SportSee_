@@ -1,5 +1,7 @@
+import type { FormEvent } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Navigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import { useLogin } from "../hooks/useLogin";
 import "../styles/login.scss";
 
@@ -10,20 +12,21 @@ export function meta() {
 }
 
 export default function Login() {
-  const navigate = useNavigate();
+  const { isAuthenticated, isAuthReady } = useAuth();
   const { login, isLoading, error } = useLogin();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  async function handleSubmit(event) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const success = await login(username, password);
+    await login(username, password);
+  }
 
-    if (success) {
-      navigate("/dashboard");
-    }
+  // Attendre la restauration de la session avant de rediriger.
+  if (isAuthReady && isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (
@@ -45,11 +48,14 @@ export default function Login() {
 
           <form className="login__form" onSubmit={handleSubmit}>
             <div className="login__field">
-              <label htmlFor="username">Adresse email</label>
+              <label htmlFor="username">Nom d’utilisateur</label>
 
               <input
                 id="username"
+                name="username"
                 type="text"
+                autoComplete="username"
+                required
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
               />
@@ -60,7 +66,10 @@ export default function Login() {
 
               <input
                 id="password"
+                name="password"
                 type="password"
+                autoComplete="current-password"
+                required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
               />
@@ -71,7 +80,7 @@ export default function Login() {
             <button
               className="login__button"
               type="submit"
-              disabled={isLoading}
+              disabled={!isAuthReady || isLoading}
             >
               {isLoading ? "Connexion..." : "Se connecter"}
             </button>

@@ -1,14 +1,26 @@
+import type { UserProfile, UserStatistics } from "../../types/user";
+
 import "../../styles/dashboard/ProfileSummary.scss";
 
-export default function ProfileSummary({ profile, totalDistance }) {
+interface ProfileSummaryProps {
+  profile: UserProfile;
+  totalDistance: UserStatistics["totalDistance"];
+}
+
+export default function ProfileSummary({
+  profile,
+  totalDistance,
+}: ProfileSummaryProps) {
   return (
     <section className="dashboard__profile-card">
       <div className="dashboard__profile">
-        <img
-          className="dashboard__profile-picture"
-          src={profile.profilePicture}
-          alt={`${profile.firstName} ${profile.lastName}`}
-        />
+        <div className="dashboard__profile-picture-wrapper">
+          <img
+            className="dashboard__profile-picture"
+            src={profile.profilePicture}
+            alt={`${profile.firstName} ${profile.lastName}`}
+          />
+        </div>
 
         <div className="dashboard__profile-info">
           <h1>

@@ -1,9 +1,15 @@
 .DS_Store
 .env
+.env.*
+!.env.example
 /node_modules/
 
-# React Router
+# React Router / Vite
 /.react-router/
 /build/
+/dist/
 
+# Fichiers locaux
+.agents/
 cmd.txt
+*.tsbuildinfo

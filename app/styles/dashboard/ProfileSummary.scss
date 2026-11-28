@@ -16,11 +16,24 @@
     gap: 28px;
   }
 
-  &__profile-picture {
+  &__profile-picture-wrapper {
     width: 82px;
     height: 82px;
-    object-fit: cover;
     border-radius: 9px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    &:hover .dashboard__profile-picture {
+      transform: scale(1.25);
+    }
+  }
+
+  &__profile-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
   }
 
   &__profile-info {

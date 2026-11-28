@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -46,7 +47,7 @@ export const links: Route.LinksFunction = () => [
 export function Layout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html lang="fr">
@@ -103,13 +104,13 @@ export function ErrorBoundary({
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
+    <main className="error-boundary">
       <h1>{message}</h1>
 
       <p>{details}</p>
 
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre className="error-boundary__stack">
           <code>{stack}</code>
         </pre>
       )}

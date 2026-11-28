@@ -1,20 +1,20 @@
+import type { UserInfo } from "../types/user";
+
 import { API_URL, useMockData } from "../config/environment";
 
-import { mockUserActivity } from "../data/mockData";
+import { mockUserInfo } from "../data/mockData";
 
 import { getAuthToken } from "../utils/authToken";
 
 import { ApiError } from "./ApiError";
 
-export async function getUserActivity(startDate, endDate) {
+export async function getUserInfo(): Promise<UserInfo> {
   // =========================
   // MODE MOCK
   // =========================
 
   if (useMockData()) {
-    return mockUserActivity.filter(
-      (activity) => activity.date >= startDate && activity.date <= endDate,
-    );
+    return mockUserInfo;
   }
 
   // =========================
@@ -27,24 +27,16 @@ export async function getUserActivity(startDate, endDate) {
     throw new ApiError("Aucun token d'authentification disponible.", 401);
   }
 
-  const params = new URLSearchParams({
-    startWeek: startDate,
-    endWeek: endDate,
-  });
-
-  let response;
+  let response: Response;
 
   try {
-    response = await fetch(
-      `${API_URL}/api/user-activity?${params.toString()}`,
-      {
-        method: "GET",
+    response = await fetch(`${API_URL}/api/user-info`, {
+      method: "GET",
 
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
-    );
+    });
   } catch {
     throw new ApiError("Impossible de contacter le serveur.", 0);
   }
@@ -58,7 +50,7 @@ export async function getUserActivity(startDate, endDate) {
     }
 
     throw new ApiError(
-      "Impossible de récupérer les activités utilisateur.",
+      "Impossible de récupérer les informations utilisateur.",
       response.status,
     );
   }

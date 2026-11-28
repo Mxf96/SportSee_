@@ -1,11 +1,22 @@
-export const mockAuthUser = {
+import type { Activity } from "../types/activity";
+import type { UserInfo } from "../types/user";
+import type { MockAuthUser } from "../types/auth";
+import profilePicture from "./sophie.jpg";
+import { addDays, getCurrentWeekPeriod, getTodayDate } from "../utils/dashboardData";
+
+// Dates relatives à la semaine actuelle pour conserver des données de test
+// sur les graphiques, même lorsque la date du jour change.
+const today = getTodayDate();
+const { startDate: currentWeekStart } = getCurrentWeekPeriod(today);
+
+export const mockAuthUser: MockAuthUser = {
   username: "sophiemartin",
   password: "password123",
   token: "sportsee-mock-token",
   userId: "mock-sophie",
 };
 
-export const mockUserInfo = {
+export const mockUserInfo: UserInfo = {
   profile: {
     firstName: "Sophie",
     lastName: "Martin",
@@ -13,7 +24,7 @@ export const mockUserInfo = {
     age: 32,
     weight: 60,
     height: 165,
-    profilePicture: "./app/data/sophie.jpg",
+    profilePicture,
   },
 
   statistics: {
@@ -23,9 +34,9 @@ export const mockUserInfo = {
   },
 };
 
-export const mockUserActivity = [
+export const mockUserActivity: Activity[] = [
   {
-    date: "2025-01-04",
+    date: addDays(currentWeekStart, -35),
     distance: 5.8,
     duration: 38,
     heartRate: {
@@ -36,7 +47,7 @@ export const mockUserActivity = [
     caloriesBurned: 422,
   },
   {
-    date: "2025-01-05",
+    date: addDays(currentWeekStart, -20),
     distance: 3.2,
     duration: 20,
     heartRate: {
@@ -47,7 +58,7 @@ export const mockUserActivity = [
     caloriesBurned: 248,
   },
   {
-    date: "2025-01-09",
+    date: addDays(currentWeekStart, -13),
     distance: 6.4,
     duration: 42,
     heartRate: {
@@ -58,7 +69,7 @@ export const mockUserActivity = [
     caloriesBurned: 468,
   },
   {
-    date: "2025-01-12",
+    date: addDays(currentWeekStart, -10),
     distance: 7.5,
     duration: 50,
     heartRate: {
@@ -69,7 +80,7 @@ export const mockUserActivity = [
     caloriesBurned: 532,
   },
   {
-    date: "2025-01-19",
+    date: addDays(currentWeekStart, -6),
     distance: 5.1,
     duration: 34,
     heartRate: {
@@ -80,7 +91,7 @@ export const mockUserActivity = [
     caloriesBurned: 378,
   },
   {
-    date: "2025-01-25",
+    date: today === currentWeekStart ? addDays(currentWeekStart, -2) : currentWeekStart,
     distance: 4.8,
     duration: 32,
     heartRate: {
@@ -91,7 +102,7 @@ export const mockUserActivity = [
     caloriesBurned: 352,
   },
   {
-    date: "2025-01-26",
+    date: today,
     distance: 3.5,
     duration: 22,
     heartRate: {

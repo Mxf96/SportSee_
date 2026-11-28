@@ -7,14 +7,14 @@ import {
 
 export default [
   // Route publique
-  index("./routes/login.jsx"),
+  index("./routes/login.tsx"),
 
   // Routes nécessitant une authentification
-  layout("./routes/protected-layout.jsx", [
-    route("dashboard", "./routes/dashboard.jsx"),
-    route("profile", "./routes/profile.jsx"),
+  layout("./routes/protected-layout.tsx", [
+    route("dashboard", "./routes/dashboard.tsx"),
+    route("profile", "./routes/profile.tsx"),
   ]),
 
   // Toutes les routes inexistantes
-  route("*", "./routes/not-found.jsx"),
+  route("*", "./routes/not-found.tsx"),
 ] satisfies RouteConfig;

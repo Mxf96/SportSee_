@@ -1,26 +1,25 @@
-import { Pie, PieChart, ResponsiveContainer, Sector } from "recharts";
+import { Pie, PieChart, ResponsiveContainer } from "recharts";
 
 import "../../styles/dashboard/WeeklyGoalChart.scss";
 
-const COLORS = ["#1735f5", "#aab5ff"];
-
-function GoalPieShape(props) {
-  const color = COLORS[props.index % COLORS.length];
-
-  return <Sector {...props} fill={color} />;
+interface WeeklyGoalChartProps {
+  sessions: number;
+  goal: number;
 }
 
-export default function WeeklyGoalChart({ sessions, goal }) {
+export default function WeeklyGoalChart({ sessions, goal }: WeeklyGoalChartProps) {
   const remainingSessions = Math.max(goal - sessions, 0);
 
   const goalData = [
     {
       name: "Réalisées",
       value: sessions,
+      fill: "#1735f5",
     },
     {
       name: "Restantes",
       value: remainingSessions,
+      fill: "#aab5ff",
     },
   ];
 
@@ -47,7 +46,6 @@ export default function WeeklyGoalChart({ sessions, goal }) {
               startAngle={90}
               endAngle={-270}
               stroke="none"
-              shape={GoalPieShape}
             />
           </PieChart>
         </ResponsiveContainer>

@@ -1,3 +1,5 @@
+import type { UserInfo } from "../types/user";
+import { ApiError } from "../services/ApiError";
 import { useEffect, useState } from "react";
 
 import { getUserInfo } from "../services/userService";
@@ -7,11 +9,11 @@ import { useAuth } from "../context/AuthContext";
 export function useUserInfo() {
   const { logout } = useAuth();
 
-  const [userInfo, setUserInfo] = useState(null);
+  const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
 
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -31,13 +33,13 @@ export function useUserInfo() {
           return;
         }
 
-        if (error.status === 401 || error.status === 403) {
+        if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
           logout();
 
           return;
         }
 
-        setError(error.message || "Une erreur est survenue.");
+        setError(error instanceof Error ? error.message : "Une erreur est survenue.");
       } finally {
         if (isMounted) {
           setIsLoading(false);

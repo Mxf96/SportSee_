@@ -6,9 +6,9 @@ export function useLogin() {
   const { authenticate } = useAuth();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
-  async function login(username, password) {
+  async function login(username: string, password: string) {
     setIsLoading(true);
     setError(null);
 
@@ -19,7 +19,7 @@ export function useLogin() {
 
       return true;
     } catch (error) {
-      setError(error.message);
+      setError(error instanceof Error ? error.message : "Une erreur est survenue.");
 
       return false;
     } finally {

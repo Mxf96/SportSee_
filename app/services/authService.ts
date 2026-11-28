@@ -1,10 +1,12 @@
+import type { LoginResponse } from "../types/auth";
+
 import { API_URL, useMockData } from "../config/environment";
 
 import { mockAuthUser } from "../data/mockData";
 
 import { ApiError } from "./ApiError";
 
-export async function loginUser(username, password) {
+export async function loginUser(username: string, password: string): Promise<LoginResponse> {
   // =========================
   // MODE MOCK
   // =========================
@@ -27,7 +29,7 @@ export async function loginUser(username, password) {
   // MODE API
   // =========================
 
-  let response;
+  let response: Response;
 
   try {
     response = await fetch(`${API_URL}/api/login`, {
